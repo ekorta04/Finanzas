@@ -585,7 +585,8 @@
                     </div>
                     <div class="row">
                         <span class="row-main row-title">Categoría</span>
-                        <select id="rule-category" class="field sm"></select>
+                        <button type="button" id="rule-category-btn" class="cat-btn sm" onclick="chooseRuleCategory()"></button>
+                        <select id="rule-category" class="hidden" tabindex="-1" aria-hidden="true"></select>
                     </div>
                     <button class="row action" onclick="addRuleFromInput()"><i class="ic ic-plus"></i>Añadir regla</button>
                 </div>
@@ -838,9 +839,10 @@
             <label id="manual-acc-wrap" class="small hidden" style="display:grid;gap:6px">Perfil
                 <select id="manual-acc" class="field"></select>
             </label>
-            <label class="small" style="display:grid;gap:6px">Categoría
-                <select id="manual-cat" class="field"></select>
-            </label>
+            <div class="small" style="display:grid;gap:6px">Categoría
+                <button type="button" id="manual-cat-btn" class="cat-btn"></button>
+                <select id="manual-cat" class="hidden" tabindex="-1" aria-hidden="true"></select>
+            </div>
             <label class="small" style="display:grid;gap:6px">Fecha
                 <input id="manual-date" class="field" type="date">
             </label>
@@ -906,6 +908,7 @@
 <script src="js/suscripciones.js"></script>
 <script src="js/cierre.js"></script>
 <script src="js/patrimonio.js"></script>
+<script src="js/categoria-picker.js"></script>
 <script src="js/movimientos.js"></script>
 <script src="js/gasto-manual.js"></script>
 <script src="js/inversion.js"></script>

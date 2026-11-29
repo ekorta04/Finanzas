@@ -146,8 +146,6 @@
         }
 
         const show = grouped.slice(0, movsLimit);
-        const opts = catOptionsHtml() +
-            `<option value="${NEW_CAT_VALUE}">＋ Nueva categoría…</option>`;
 
         // Agrupar por mes, como en Wallet
         const months = [];
@@ -194,9 +192,8 @@
                     ${split}
                     <button class="link small" style="margin:2px 0 8px;color:var(--red)" onclick="deleteMovement('${ek}')">Eliminar ${isManualRow(r) ? (r.i > 0 ? 'este ingreso' : 'este gasto') : 'este movimiento'}</button>
                     ${r.i < 0 && !isBizum(r) && !isNeutralCat(r.cat) ? `<button class="link small" style="margin:2px 0 8px" onclick="openBizumPicker('${ek}')">${g ? 'Editar Bizums del grupo' : 'Agrupar Bizums a mano…'}</button>` : ''}
-                    <label>Categoría
-                        <select class="field" onchange="updateRowCategory('${ek}', this.value)">${opts.replace(`value="${esc(r.cat)}"`, m => m + ' selected')}</select>
-                    </label>
+                    <div class="small muted" style="margin:0 0 4px">Categoría</div>
+                    <button type="button" class="cat-btn" onclick="chooseRowCategory('${ek}')">${catButtonHtml(r.cat)}</button>
                     <div class="tags">
                         ${chips}
                         <input type="text" list="tag-list" placeholder="+ Añadir etiqueta" onchange="addTagFromInput(this,'${ek}')" class="field sm" style="width:160px">

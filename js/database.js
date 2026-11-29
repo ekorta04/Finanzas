@@ -409,6 +409,8 @@ function initMainUIOnce() {
 
     populateCategorySelects();
     setupTabNavigation();
+    // Enlace directo: .../Finanzas/#importar abre la pestaña Datos (para un atajo de iOS)
+    if (/^#importar/i.test(location.hash)) switchTab('v-datos');
     loadCompareMode();
     initDashLayout();   // ordenar bloques del Resumen y modo privado
     setupDropZone();

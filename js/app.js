@@ -95,6 +95,7 @@ function populateCategorySelects() {
             el.value = cur;
         }
     });
+    paintCatButton(document.getElementById('rule-category-btn'), document.getElementById('rule-category').value);
 }
 
 function getUniqueMonths() {

@@ -3,7 +3,7 @@
    Caché de los archivos de la aplicación
    ========================================================================== */
 
-   const CACHE = 'finanzas-v43';
+   const CACHE = 'finanzas-v44';
 
    const FILES = [
        './',
@@ -44,6 +44,7 @@
        './js/cierre.js', './js/patrimonio.js',
        './js/forecast.js',
        './js/suscripciones.js',
+       './js/categoria-picker.js',
        './js/movimientos.js',
        './js/gasto-manual.js',
        './js/inversion.js',

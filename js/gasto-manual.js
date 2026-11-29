@@ -59,6 +59,7 @@ function openManualExpense() {
     const amountEl = document.getElementById('manual-amount');
     const nameEl = document.getElementById('manual-name');
     const catEl = document.getElementById('manual-cat');
+    const catBtn = document.getElementById('manual-cat-btn');
     const dateEl = document.getElementById('manual-date');
     const errEl = document.getElementById('manual-error');
     const accEl = document.getElementById('manual-acc');
@@ -86,6 +87,7 @@ function openManualExpense() {
         nameEl.placeholder = inc ? 'Ej. Venta, regalo…' : 'Ej. Café en efectivo';
         current = lastCat();
         catEl.innerHTML = manualCategoryOptions(current, income);
+        paintCatButton(catBtn, catEl.value);
     };
     segExp.onclick = () => setKind(false);
     segInc.onclick = () => setKind(true);
@@ -102,15 +104,14 @@ function openManualExpense() {
 
     const close = () => {
         modal.classList.add('hidden');
-        okBtn.onclick = cancelBtn.onclick = catEl.onchange = modal.onkeydown = modal.onclick = segExp.onclick = segInc.onclick = null;
+        okBtn.onclick = cancelBtn.onclick = catBtn.onclick = modal.onkeydown = modal.onclick = segExp.onclick = segInc.onclick = null;
     };
 
-    catEl.onchange = async () => {
-        if (catEl.value !== NEW_CAT_VALUE) { current = catEl.value; return; }
-        const created = await promptNewCategory();
-        if (created) current = created;
+    catBtn.onclick = async () => {
+        const picked = await pickCategory({ selected: current, scope: income ? 'income' : 'expense', noUnclassified: true, title: income ? 'Categoría del ingreso' : 'Categoría del gasto' });
+        if (picked) current = picked;
         catEl.innerHTML = manualCategoryOptions(current, income);
-        amountEl.focus();
+        paintCatButton(catBtn, catEl.value);
     };
 
     const submit = async () => {
