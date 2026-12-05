@@ -935,3 +935,10 @@ body.catpick-open { overflow: hidden; }
 .cat-btn.sm .icon-tile .ic { width: 15px; height: 15px; }
 .cat-btn.sm .row-sub { display: none !important; }
 .mov-edit .cat-btn { background: var(--card-2, var(--fill)); }
+
+#rule-edit-modal {
+    position: fixed; inset: 0; z-index: 80;
+    display: flex; align-items: center; justify-content: center; padding: 24px;
+    background: rgba(0, 0, 0, .32); animation: fade .2s ease;
+}
+#rule-edit-modal.hidden { display: none; }
