@@ -223,7 +223,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 /* ---------- Títulos ---------- */
 
 .page-head {
-    display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 12px;
     padding: 18px 4px 4px;
 }
 @media (min-width: 900px) { .page-head { padding-top: 8px; } }
@@ -634,7 +634,10 @@ input[type=search]::-webkit-search-cancel-button { -webkit-appearance: none; }
 /* Los bloques no deben seleccionarse ni abrir el menú de pulsación larga: esa pulsación es para arrastrar */
 .dash-widgets { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 
-.page-head-actions { display: flex; align-items: center; gap: 8px; }
+.page-head-actions { display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; }
+.page-head-actions .mnav { min-width: 0; flex: 1 1 auto; }
+.page-head-actions .mnav select { min-width: 0; flex: 1 1 auto; text-overflow: ellipsis; }
+.page-head-actions .mnav button { flex: none; }
 #dash-edit-btn { padding: 0; width: 34px; }
 #dash-edit-btn.on { background: var(--blue); color: #fff; }
 

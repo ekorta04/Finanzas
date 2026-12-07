@@ -130,7 +130,7 @@ function populateMonthOptions() {
         const el = document.getElementById(id);
         const cur = id === 'dash-month' && !dashMonthInit ? curMonth : el.value;
         const monthOpts = months.map(m => `<option value="${m}">${monthName(m)}</option>`).join('');
-        const dashLabel = m => m === curMonth ? `Este mes · ${monthName(m)}` : m === prevMonth ? `Mes anterior · ${monthName(m)}` : monthName(m);
+        const dashLabel = m => m === curMonth ? `Este mes · ${monthName(m).split(' ')[0]}` : m === prevMonth ? `Mes anterior · ${monthName(m).split(' ')[0]}` : monthName(m);
 
         el.innerHTML = id === 'dash-month'
             ? `<optgroup label="Meses">${dashMonthList(months).map(m => `<option value="${m}">${dashLabel(m)}</option>`).join('')}</optgroup>`

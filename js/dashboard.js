@@ -486,8 +486,12 @@ function renderChartCategorias(catTotals, prevCat) {
                 c.fillStyle = Chart.defaults.color; c.font = `600 12px ${Chart.defaults.font.family}`;
                 if (privOn) { c.fillText('Gasto', x, y + 4); c.restore(); return; }
                 c.fillText('Gasto', x, y - 12);
-                c.fillStyle = cssVar('--label'); c.font = `700 20px ${Chart.defaults.font.family}`;
-                c.fillText(formatEur(total).replace(/,\d\d\s/, ' '), x, y + 12);
+                // Importe exacto (con céntimos); si no cabe en el hueco del círculo, se reduce la letra
+                const txt = formatEur(total), maxW = (a.right - a.left) * 0.72 * 0.85;
+                let fs = 20;
+                c.fillStyle = cssVar('--label');
+                for (; fs > 11; fs--) { c.font = `700 ${fs}px ${Chart.defaults.font.family}`; if (c.measureText(txt).width <= maxW) break; }
+                c.fillText(txt, x, y + 12);
                 c.restore();
             }
         }]
