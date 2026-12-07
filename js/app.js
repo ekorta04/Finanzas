@@ -124,17 +124,16 @@ function populateMonthOptions() {
     const thisYear = todayIso().slice(0, 4);
     const years = [...new Set(months.map(m => m.slice(0, 4)))].filter(y => y < thisYear);   // años completos con datos
     const curMonth = todayIso().slice(0, 7);
-    const prevMonth = addMonthsIso(`${curMonth}-01`, -1).slice(0, 7);
 
     ['dash-month', 'filter-month'].forEach(id => {
         const el = document.getElementById(id);
         const cur = id === 'dash-month' && !dashMonthInit ? curMonth : el.value;
         const monthOpts = months.map(m => `<option value="${m}">${monthName(m)}</option>`).join('');
-        const dashLabel = m => m === curMonth ? `Este mes · ${monthName(m).split(' ')[0]}` : m === prevMonth ? `Mes anterior · ${monthName(m).split(' ')[0]}` : monthName(m);
+        const dashLabel = m => { const [n, y] = monthName(m).split(' '); return `${n.slice(0, 3)} ${y}`; };   // «Dic 2026»: corto para que quepa en la barra
 
         el.innerHTML = id === 'dash-month'
             ? `<optgroup label="Meses">${dashMonthList(months).map(m => `<option value="${m}">${dashLabel(m)}</option>`).join('')}</optgroup>`
-              + `<optgroup label="Rápidos"><option value="30d">Últimos 30 días</option><option value="90d">Últimos 90 días</option><option value="ytd">Este año</option><option value="">Todo</option></optgroup>`
+              + `<optgroup label="Rápidos"><option value="30d">30 días</option><option value="90d">90 días</option><option value="ytd">Este año</option><option value="">Todo</option></optgroup>`
               + (years.length ? `<optgroup label="Años">${years.map(y => `<option value="y:${y}">${y}</option>`).join('')}</optgroup>` : '')
             : '<option value="">Todos</option>' + monthOpts;
 

@@ -945,3 +945,12 @@ body.catpick-open { overflow: hidden; }
     background: rgba(0, 0, 0, .32); animation: fade .2s ease;
 }
 #rule-edit-modal.hidden { display: none; }
+
+/* Barra compacta del Resumen: periodo, comparación y reordenar en una sola fila */
+.dash-top { display: flex; flex-direction: column; gap: 4px; padding: 6px 0 0; margin-bottom: -6px; }
+.dash-bar { display: flex; align-items: center; gap: 6px; }
+.dash-bar .mnav { flex: 1 1 auto; min-width: 0; }
+.dash-bar .mnav select { flex: 1 1 auto; min-width: 0; text-overflow: ellipsis; }
+.dash-bar > select { flex: none; max-width: 124px; text-overflow: ellipsis; }
+.dash-bar > .btn { flex: none; min-height: 30px; width: 34px; padding: 0; }
+#dash-cmp-note { display: block; flex: none; min-width: 0; padding: 0 4px; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

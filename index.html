@@ -139,21 +139,24 @@
 
         <section id="v-dashboard" class="tab-content stack">
 
-            <div class="page-head">
-                <div>
-                    <h1 class="large-title">Resumen</h1>
-                </div>
-                <div class="page-head-actions">
-                    <button id="dash-edit-btn" type="button" class="btn sm gray" onclick="toggleDashEdit()" aria-pressed="false" title="Reordenar bloques (o mantén pulsado uno)" aria-label="Reordenar bloques"><i class="ic ic-sliders-horizontal"></i></button>
+            <div class="dash-top">
+                <div class="dash-bar">
                     <div class="mnav">
                         <button id="dash-prev" type="button" onclick="dashMove(-1)" aria-label="Mes anterior"><i class="ic ic-chevron-left"></i></button>
                         <select id="dash-month" onchange="renderDashboard()" class="field sm" aria-label="Periodo">
-                            <option value="30d">Últimos 30 días</option>
+                            <option value="30d">30 días</option>
                             <option value="">Todo</option>
                         </select>
                         <button id="dash-next" type="button" onclick="dashMove(1)" aria-label="Mes siguiente"><i class="ic ic-chevron-right"></i></button>
                     </div>
+                    <select id="dash-compare" onchange="onCompareChange()" class="field sm" aria-label="Comparar con">
+                        <option value="prev">vs anterior</option>
+                        <option value="yoy">vs año anterior</option>
+                        <option value="">Sin comparar</option>
+                    </select>
+                    <button id="dash-edit-btn" type="button" class="btn sm gray" onclick="toggleDashEdit()" aria-pressed="false" title="Reordenar bloques (o mantén pulsado uno)" aria-label="Reordenar bloques"><i class="ic ic-sliders-horizontal"></i></button>
                 </div>
+                <span id="dash-cmp-note" class="cmp-note"></span>
             </div>
 
             <div id="dash-edit-hint" class="edit-hint hidden">
@@ -162,15 +165,6 @@
                     <button type="button" class="btn xs gray" onclick="openWidgetPicker()">+ Añadir</button>
                     <button type="button" class="btn xs" onclick="toggleDashEdit(false)">Listo</button>
                 </span>
-            </div>
-
-            <div class="cmp-row">
-                <select id="dash-compare" onchange="onCompareChange()" class="field sm" aria-label="Comparar con">
-                    <option value="prev">Comparar con el periodo anterior</option>
-                    <option value="yoy">Comparar con el año anterior</option>
-                    <option value="">Sin comparar</option>
-                </select>
-                <span id="dash-cmp-note" class="cmp-note"></span>
             </div>
 
             <!-- Avisos -->
