@@ -247,9 +247,90 @@ function renderChartSaldo(period, cmp) {
     });
 }
 
+// Flechas ‹ › del Resumen: solo se mueven entre meses de calendario
+function dashMonthValues() {
+    return [...document.getElementById('dash-month').options].map(o => o.value).filter(v => /^\d{4}-\d{2}$/.test(v)).sort();
+}
+
+function dashMove(dir) {
+    const sel = document.getElementById('dash-month');
+    const list = dashMonthValues();
+    const j = list.indexOf(sel.value) + dir;
+    if (list.indexOf(sel.value) < 0 || j < 0 || j >= list.length) return;
+    sel.value = list[j];
+    renderDashboard();
+}
+
+function updateDashNav() {
+    const sel = document.getElementById('dash-month');
+    const prev = document.getElementById('dash-prev'), next = document.getElementById('dash-next');
+    if (!sel || !prev || !next) return;
+    const list = dashMonthValues(), i = list.indexOf(sel.value);
+    prev.disabled = i <= 0;                    // también si el periodo no es un mes
+    next.disabled = i < 0 || i >= list.length - 1;
+}
+
+// Ritmo del mes en curso: lo gastado hasta hoy frente a lo que se llevaba gastado a estas alturas
+// en los últimos meses completos (hasta 3). Solo se muestra cuando el periodo es el mes en curso.
+// Si el CSV llega menos lejos que hoy, se compara hasta el último día con datos.
+function renderPace(period) {
+    const el = document.getElementById('dash-pace');
+    if (!el) return;
+    const today = todayIso();
+    if (period.kind !== 'month' || period.ym !== today.slice(0, 7) || !AppState.rows.length) { el.classList.add('hidden'); return; }
+
+    const lastData = lastDataDate();
+    const head = '<div class="row-title">Ritmo del mes</div>';
+    if (lastData < period.from) {
+        el.innerHTML = head + `<div class="row-sub">Aún no hay movimientos de este mes: tus datos llegan hasta el ${formatDateEs(lastData)}.</div>`;
+        el.classList.remove('hidden');
+        return;
+    }
+    const cut = lastData < today ? lastData : today;
+    const n = Number(cut.slice(8, 10));
+    const cur = netTotals(AppState.rows.filter(r => r.d >= period.from && r.d <= cut)).gasto;
+
+    // Meses completos anteriores con datos desde el día 1 (el primer mes del CSV suele venir a medias)
+    let first = AppState.rows[0].d;
+    AppState.rows.forEach(r => { if (r.d < first) first = r.d; });
+    const upTo = [], full = [];
+    for (let k = 1; k <= 3; k++) {
+        const ym = addMonthsIso(period.from, -k, 1).slice(0, 7);
+        if (first > `${ym}-01`) break;
+        const [y, m] = ym.split('-').map(Number);
+        const dim = daysInMonth(y, m);
+        const rowsM = AppState.rows.filter(r => r.d >= `${ym}-01` && r.d <= `${ym}-${String(dim).padStart(2, '0')}`);
+        if (!rowsM.length) break;
+        const pad = String(Math.min(n, dim)).padStart(2, '0');
+        upTo.push(netTotals(rowsM.filter(r => r.d <= `${ym}-${pad}`)).gasto);
+        full.push(netTotals(rowsM).gasto);
+    }
+
+    const avg = a => a.reduce((s, x) => s + x, 0) / a.length;
+    let body = `<div class="row-sub num">Llevas <b class="priv">${formatEur(cur)}</b> hasta el día ${n}</div>`;
+    if (!upTo.length) {
+        body += '<div class="row-sub">Aún no hay meses completos anteriores con los que comparar.</div>';
+    } else {
+        const usual = avg(upTo), typical = avg(full);
+        const pct = usual < 0.005 ? null : ((cur - usual) / usual) * 100;
+        let cls = 'flat', txt = 'En línea con lo habitual';
+        if (pct != null && Math.abs(pct) >= 3) {
+            cls = pct > 0 ? 'bad' : 'good';
+            txt = `${pct > 0 ? '↑' : '↓'} ${Math.round(Math.abs(pct))} % ${pct > 0 ? 'más' : 'menos'} que lo habitual`;
+        }
+        body += `<div class="row-sub num">A estas alturas del mes sueles llevar <span class="priv">${formatEur(usual)}</span> · un mes completo suele cerrar en <span class="priv">${formatEur(typical)}</span></div>`
+            + `<div class="delta ${cls}">${txt}</div>`
+            + (upTo.length < 3 ? `<div class="row-sub xsmall">Basado en ${upTo.length === 1 ? 'el mes anterior' : 'los últimos 2 meses'} (aún no hay más datos completos).</div>` : '');
+    }
+    if (lastData < today) body += `<div class="row-sub xsmall">Tus movimientos llegan hasta el ${formatDateEs(lastData)}.</div>`;
+    el.innerHTML = head + body;
+    el.classList.remove('hidden');
+}
+
 function renderDashboard() {
     if (typeof applyDashOrder === 'function') applyDashOrder();   // orden elegido (sincronizado)
     const month = document.getElementById('dash-month').value;
+    updateDashNav();
     const period = dashPeriod(month);
     let rows = AppState.rows;
     if (period.from) rows = rows.filter(r => r.d >= period.from && r.d <= period.to);
@@ -313,6 +394,7 @@ function renderDashboard() {
     }
 
     renderChartSaldo(period, cmpTot ? cmp : null);
+    renderPace(period);
     renderChartMensual();
     renderChartCategorias(cat, cmpTot ? cmpTot.cat : null);
     renderTopShops(rows.filter(r => r.i < 0 && !isNeutralCat(r.cat)));

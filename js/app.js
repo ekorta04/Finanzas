@@ -106,25 +106,43 @@ function getUniqueMonths() {
     ].sort().reverse();
 }
 
+// Meses del selector del Resumen: todos los de calendario entre el primero con datos y el actual
+// (el mes en curso siempre está, aunque aún no tenga movimientos), del más reciente al más antiguo.
+function dashMonthList(months) {
+    const cur = todayIso().slice(0, 7);
+    const all = new Set(months);
+    all.add(cur);
+    let m = [...all].sort()[0];
+    while (m < cur) { all.add(m); m = addMonthsIso(`${m}-01`, 1).slice(0, 7); }
+    return [...all].sort().reverse();
+}
+
+let dashMonthInit = false;   // la primera vez, el Resumen se abre en el mes en curso
+
 function populateMonthOptions() {
     const months = getUniqueMonths();
     const thisYear = todayIso().slice(0, 4);
     const years = [...new Set(months.map(m => m.slice(0, 4)))].filter(y => y < thisYear);   // años completos con datos
+    const curMonth = todayIso().slice(0, 7);
+    const prevMonth = addMonthsIso(`${curMonth}-01`, -1).slice(0, 7);
 
     ['dash-month', 'filter-month'].forEach(id => {
         const el = document.getElementById(id);
-        const cur = el.value;
+        const cur = id === 'dash-month' && !dashMonthInit ? curMonth : el.value;
         const monthOpts = months.map(m => `<option value="${m}">${monthName(m)}</option>`).join('');
+        const dashLabel = m => m === curMonth ? `Este mes · ${monthName(m)}` : m === prevMonth ? `Mes anterior · ${monthName(m)}` : monthName(m);
 
         el.innerHTML = id === 'dash-month'
-            ? `<optgroup label="Rápidos"><option value="30d">Últimos 30 días</option><option value="90d">Últimos 90 días</option><option value="ytd">Este año</option><option value="">Todo</option></optgroup>`
-              + (months.length ? `<optgroup label="Meses">${monthOpts}</optgroup>` : '')
+            ? `<optgroup label="Meses">${dashMonthList(months).map(m => `<option value="${m}">${dashLabel(m)}</option>`).join('')}</optgroup>`
+              + `<optgroup label="Rápidos"><option value="30d">Últimos 30 días</option><option value="90d">Últimos 90 días</option><option value="ytd">Este año</option><option value="">Todo</option></optgroup>`
               + (years.length ? `<optgroup label="Años">${years.map(y => `<option value="y:${y}">${y}</option>`).join('')}</optgroup>` : '')
             : '<option value="">Todos</option>' + monthOpts;
 
         // Se conserva la elección si sigue existiendo
         if ([...el.options].some(o => o.value === cur)) el.value = cur;
     });
+    dashMonthInit = true;
+    if (typeof updateDashNav === 'function') updateDashNav();
 }
 
 // Recordatorio: si los movimientos llegan hasta hace más de una semana, toca importar otro CSV

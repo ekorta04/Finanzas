@@ -3,7 +3,7 @@
    Caché de los archivos de la aplicación
    ========================================================================== */
 
-   const CACHE = 'finanzas-v45';
+   const CACHE = 'finanzas-v46';
 
    const FILES = [
        './',

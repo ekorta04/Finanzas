@@ -145,10 +145,14 @@
                 </div>
                 <div class="page-head-actions">
                     <button id="dash-edit-btn" type="button" class="btn sm gray" onclick="toggleDashEdit()" aria-pressed="false" title="Reordenar bloques (o mantén pulsado uno)" aria-label="Reordenar bloques"><i class="ic ic-sliders-horizontal"></i></button>
-                    <select id="dash-month" onchange="renderDashboard()" class="field sm" aria-label="Periodo">
-                        <option value="30d">Últimos 30 días</option>
-                        <option value="">Todo</option>
-                    </select>
+                    <div class="mnav">
+                        <button id="dash-prev" type="button" onclick="dashMove(-1)" aria-label="Mes anterior"><i class="ic ic-chevron-left"></i></button>
+                        <select id="dash-month" onchange="renderDashboard()" class="field sm" aria-label="Periodo">
+                            <option value="30d">Últimos 30 días</option>
+                            <option value="">Todo</option>
+                        </select>
+                        <button id="dash-next" type="button" onclick="dashMove(1)" aria-label="Mes siguiente"><i class="ic ic-chevron-right"></i></button>
+                    </div>
                 </div>
             </div>
 
@@ -241,6 +245,7 @@
                     <div class="row-sub num">Gasto medio <span id="kpi-diario" class="priv">0,00 €</span>/día</div>
                 </div>
             </div>
+            <div id="dash-pace" class="card hidden" style="margin-top:12px"></div>
 
             </div>
 
